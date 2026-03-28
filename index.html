@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제주도 지역 변화 토의 학습지</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --jeju-ocean: #1a4d6e;
+    --jeju-deep: #0d2e42;
+    --jeju-teal: #2a7a8c;
+    --jeju-sand: #e8d5b0;
+    --jeju-stone: #7a8a7e;
+    --jeju-green: #3d6b4f;
+    --jeju-orange: #c9602a;
+    --jeju-light: #f5f0e8;
+    --jeju-white: #fdfaf5;
+    --border: #c8b99a;
+    --text-dark: #1a1a1a;
+    --text-mid: #3a3a3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #e8e0d4;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* 상단 고정 저장 바 */
+  .save-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--jeju-deep);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .save-bar label {
+    color: var(--jeju-sand);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .save-bar input {
+    padding: 6px 12px;
+    border: 1.5px solid var(--jeju-teal);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    width: 100px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .save-bar input::placeholder { color: rgba(255,255,255,0.4); }
+  .save-bar input:focus { border-color: var(--jeju-sand); background: rgba(255,255,255,0.15); }
+  .save-btn {
+    margin-left: auto;
+    padding: 8px 20px;
+    background: var(--jeju-orange);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(201,96,42,0.4);
+  }
+  .save-btn:hover { background: #b0521f; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(201,96,42,0.5); }
+  .save-btn:active { transform: translateY(0); }
+
+  /* 메인 컨테이너 */
+  .worksheet {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 16px 40px;
+  }
+
+  /* 헤더 */
+  .ws-header {
+    background: var(--jeju-deep);
+    border-radius: 16px 16px 0 0;
+    padding: 36px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ws-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(42,122,140,0.2);
+  }
+  .ws-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(232,213,176,0.08);
+  }
+  .subject-tag {
+    display: inline-block;
+    background: var(--jeju-teal);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+  .ws-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .ws-subtitle {
+    color: var(--jeju-sand);
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+  .achievement {
+    margin-top: 18px;
+    background: rgba(255,255,255,0.07);
+    border-left: 3px solid var(--jeju-teal);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    z-index: 1;
+  }
+  .achievement-label {
+    font-size: 10px;
+    color: var(--jeju-teal);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .achievement p {
+    color: rgba(255,255,255,0.85);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  /* 섹션 공통 */
+  .section {
+    background: var(--jeju-white);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 28px 32px;
+  }
+  .section:last-child {
+    border-radius: 0 0 16px 16px;
+  }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--jeju-deep);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .section-num {
+    width: 26px; height: 26px;
+    background: var(--jeju-ocean);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* 역할 선택 */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .role-card {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--jeju-light);
+    position: relative;
+  }
+  .role-card:hover { border-color: var(--jeju-ocean); background: #edf4f8; }
+  .role-card.selected {
+    border-color: var(--jeju-ocean);
+    background: #e0eff8;
+    box-shadow: 0 0 0 3px rgba(26,77,110,0.15);
+  }
+  .role-card input[type="radio"] { display: none; }
+  .role-icon { font-size: 28px; margin-bottom: 8px; }
+  .role-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--jeju-deep);
+    margin-bottom: 4px;
+  }
+  .role-desc {
+    font-size: 11px;
+    color: var(--jeju-stone);
+    line-height: 1.5;
+  }
+  .role-card.selected .role-name { color: var(--jeju-ocean); }
+  .check-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 18px; height: 18px;
+    background: var(--jeju-ocean);
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .role-card.selected .check-badge { display: flex; }
+
+  /* 입력 공통 */
+  .field-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--jeju-ocean);
+    margin-bottom: 6px;
+    display: block;
+    letter-spacing: 0.03em;
+  }
+  textarea, .text-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13.5px;
+    color: var(--text-dark);
+    background: var(--jeju-white);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    line-height: 1.7;
+  }
+  textarea:focus, .text-input:focus {
+    border-color: var(--jeju-ocean);
+    box-shadow: 0 0 0 3px rgba(26,77,110,0.1);
+  }
+  textarea::placeholder { color: #bbb; }
+
+  /* 근거 자료 */
+  .source-box {
+    background: #f0f6f0;
+    border: 1.5px solid #b8d4bc;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .source-box .field-label { color: var(--jeju-green); }
+  .source-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .source-type-select {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    background: white;
+    outline: none;
+    color: var(--text-dark);
+    cursor: pointer;
+  }
+  .add-source-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1.5px dashed var(--jeju-green);
+    background: transparent;
+    color: var(--jeju-green);
+    border-radius: 8px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .add-source-btn:hover { background: #e8f4ea; }
+
+  /* 상대방 검토 */
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .review-card {
+    background: var(--jeju-light);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .review-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--jeju-stone);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* 최종 의견 */
+  .final-section {
+    background: linear-gradient(135deg, #f5f0e8 0%, #e8f0f5 100%);
+    border: 2px solid var(--jeju-ocean);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .final-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--jeju-deep);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 평가 체크리스트 */
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--jeju-light);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 12.5px;
+    color: var(--text-mid);
+    user-select: none;
+  }
+  .check-item:hover { border-color: var(--jeju-ocean); }
+  .check-item.checked {
+    background: #e0eff8;
+    border-color: var(--jeju-ocean);
+    color: var(--jeju-deep);
+    font-weight: 700;
+  }
+  .check-item input { display: none; }
+  .check-box {
+    width: 16px; height: 16px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    font-size: 11px;
+  }
+  .check-item.checked .check-box {
+    background: var(--jeju-ocean);
+    border-color: var(--jeju-ocean);
+    color: white;
+  }
+
+  /* 섹션 구분선 스타일 */
+  .section-sep {
+    height: 6px;
+    background: linear-gradient(90deg, var(--jeju-ocean), var(--jeju-teal), var(--jeju-green));
+    opacity: 0.12;
+  }
+
+  /* 반응형 */
+  @media (max-width: 600px) {
+    .role-grid { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    .source-row { grid-template-columns: 1fr; }
+    .checklist { grid-template-columns: 1fr; }
+    .ws-title { font-size: 22px; }
+    .section { padding: 20px 18px; }
+    .ws-header { padding: 24px 20px 20px; }
+  }
+
+  /* 저장 시 숨길 요소 */
+  @media print { .save-bar { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- 상단 저장 바 -->
+<div class="save-bar" id="saveBar">
+  <label>학번</label>
+  <input type="text" id="studentId" placeholder="예) 20301" maxlength="10">
+  <label>이름</label>
+  <input type="text" id="studentName" placeholder="예) 홍길동" maxlength="6">
+  <button class="save-btn" onclick="saveImage()">📥 나의 활동지 이미지로 저장하기</button>
+</div>
+
+<div class="worksheet" id="worksheet">
+
+  <!-- 헤더 -->
+  <div class="ws-header">
+    <div class="subject-tag">중학교 사회 · 지리 | 9사(지리)10-03</div>
+    <div class="ws-title">제주도 지역 변화 토의 학습지</div>
+    <div class="ws-subtitle">제주도의 변화를 둘러싼 다양한 가치를 탐구하고, 서로의 의견을 비판적으로 검토합니다.</div>
+    <div class="achievement">
+      <div class="achievement-label">▸ 성취기준</div>
+      <p>제주도의 지역 변화와 이를 둘러싼 다양한 가치를 살펴보고,
+      이에 대한 자신과 상대방의 의견을 비판적으로 검토한다.</p>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- STEP 1: 역할 선택 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">1</span>
+      나의 역할 선택
+    </div>
+    <p style="font-size:12.5px; color:var(--jeju-stone); margin-bottom:14px;">오늘 토의에서 맡을 역할을 하나 선택하세요.</p>
+    <div class="role-grid" id="roleGrid">
+      <label class="role-card" onclick="selectRole(this)">
+        <input type="radio" name="role" value="dev">
+        <div class="check-badge">✓</div>
+        <div class="role-icon">🏗️</div>
+        <div class="role-name">관광 개발 측</div>
+        <div class="role-desc">관광 산업 발전과 지역 경제 성장을 중시하는 입장</div>
+      </label>
+      <label class="role-card" onclick="selectRole(this)">
+        <input type="radio" name="role" value="env">
+        <div class="check-badge">✓</div>
+        <div class="role-icon">🌿</div>
+        <div class="role-name">환경 보전 측</div>
+        <div class="role-desc">제주 자연환경과 생태계 보전을 최우선으로 여기는 입장</div>
+      </label>
+      <label class="role-card" onclick="selectRole(this)">
+        <input type="radio" name="role" value="local">
+        <div class="check-badge">✓</div>
+        <div class="role-icon">🏠</div>
+        <div class="role-name">지역 주민 측</div>
+        <div class="role-desc">제주 원주민의 삶의 질과 문화 정체성을 대변하는 입장</div>
+      </label>
+    </div>
+    <hr class="section-divider">
+    <label class="field-label">선택한 역할과 그 이유를 간단히 쓰세요.</label>
+    <textarea rows="3" placeholder="예) 저는 환경 보전 측을 선택했습니다. 제주도의 아름다운 자연이 관광 개발로 훼손되고 있다고 생각하기 때문입니다."></textarea>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- STEP 2: 나의 주장 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">2</span>
+      나의 주장 작성
+    </div>
+    <label class="field-label">역할에 따른 나의 핵심 주장을 쓰세요.</label>
+    <textarea rows="5" placeholder="나의 역할 입장에서, 제주도 지역 변화에 대해 어떤 주장을 펼칠 것인지 구체적으로 서술하세요.&#10;&#10;예) 저는 제주도의 무분별한 개발을 즉각 중단해야 한다고 주장합니다. 최근 10년간 오름과 해안 생태계 훼손이 심각하며..."></textarea>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- STEP 3: 근거 자료 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">3</span>
+      근거 자료 기록
+    </div>
+    <p style="font-size:12.5px; color:var(--jeju-stone); margin-bottom:14px;">
+      주장을 뒷받침하는 자료를 최소 2개 이상 기록하세요. 자료의 출처와 핵심 내용을 구체적으로 적을수록 평가에 유리합니다.
+    </p>
+    <div id="sourceContainer">
+      <!-- 근거 자료 1 -->
+      <div class="source-box">
+        <div class="field-label">근거 자료 ①</div>
+        <div class="source-row">
+          <div>
+            <label class="field-label" style="font-size:11px;">자료 유형</label>
+            <select class="source-type-select">
+              <option>뉴스/기사</option>
+              <option>통계/보고서</option>
+              <option>교과서/도서</option>
+              <option>영상/다큐</option>
+              <option>직접 조사</option>
+              <option>기타</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" style="font-size:11px;">출처 (제목, 기관명, 발행연도)</label>
+            <input type="text" class="text-input" placeholder="예) 제주도 관광 통계 보고서, 제주관광공사, 2023" style="padding: 9px 12px; font-size:13px;">
+          </div>
+        </div>
+        <label class="field-label" style="font-size:11px;">핵심 내용 요약</label>
+        <textarea rows="3" placeholder="이 자료의 어떤 내용이 나의 주장을 뒷받침하는지 요약하세요."></textarea>
+      </div>
+
+      <!-- 근거 자료 2 -->
+      <div class="source-box">
+        <div class="field-label">근거 자료 ②</div>
+        <div class="source-row">
+          <div>
+            <label class="field-label" style="font-size:11px;">자료 유형</label>
+            <select class="source-type-select">
+              <option>뉴스/기사</option>
+              <option>통계/보고서</option>
+              <option>교과서/도서</option>
+              <option>영상/다큐</option>
+              <option>직접 조사</option>
+              <option>기타</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" style="font-size:11px;">출처 (제목, 기관명, 발행연도)</label>
+            <input type="text" class="text-input" placeholder="예) 제주 생물권보전지역 현황, 환경부, 2022" style="padding: 9px 12px; font-size:13px;">
+          </div>
+        </div>
+        <label class="field-label" style="font-size:11px;">핵심 내용 요약</label>
+        <textarea rows="3" placeholder="이 자료의 어떤 내용이 나의 주장을 뒷받침하는지 요약하세요."></textarea>
+      </div>
+    </div>
+
+    <button class="add-source-btn" onclick="addSource()">
+      ＋ 근거 자료 추가하기
+    </button>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- STEP 4: 상대방 의견 검토 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">4</span>
+      상대방 의견 비판적 검토
+    </div>
+    <p style="font-size:12.5px; color:var(--jeju-stone); margin-bottom:14px;">
+      토의 중 들은 다른 역할의 의견을 요약하고, 비판적으로 검토하세요.
+    </p>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-card-title">🗣️ 상대방 의견 요약</div>
+        <textarea rows="5" placeholder="상대방이 어떤 주장을 했는지 핵심만 요약하세요.&#10;&#10;예) 관광 개발 측은 외래 관광객 증가로 연간 18조 원의 경제 효과가 있다고 주장했습니다."></textarea>
+      </div>
+      <div class="review-card">
+        <div class="review-card-title">🔍 나의 비판적 검토</div>
+        <textarea rows="5" placeholder="상대방 주장의 타당한 점과 미흡한 점을 구분하여 검토하세요.&#10;&#10;예) 경제 효과 주장은 수치 근거가 있어 타당하나, 환경 훼손 비용은 고려하지 않았습니다."></textarea>
+      </div>
+    </div>
+    <hr class="section-divider">
+    <label class="field-label">추가로 검토한 상대방 의견이 있다면 자유롭게 적으세요.</label>
+    <textarea rows="3" placeholder="(선택) 두 번째 역할의 의견 요약 및 검토를 여기에 작성하세요."></textarea>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- STEP 5: 최종 의견 -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">5</span>
+      토의 후 나의 최종 의견
+    </div>
+    <div class="final-section">
+      <div class="final-title">
+        ✍️ 토의를 마친 후, 제주도 지역 변화에 대한 나의 최종 입장을 정리하세요.
+      </div>
+      <label class="field-label">최종 의견 (타당한 근거와 함께 논리적으로 서술)</label>
+      <textarea rows="6" placeholder="토의를 통해 다양한 관점을 접한 후, 제주도 지역 변화 문제를 어떻게 바라보게 되었나요?&#10;처음 역할에서 생각이 달라졌다면 그 이유도 함께 쓰세요.&#10;&#10;예) 토의를 통해 단순히 개발 반대가 아니라, 지속 가능한 친환경 관광 모델이 필요하다는 것을 깨달았습니다. 왜냐하면..."></textarea>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- 자기 평가 -->
+  <div class="section" style="border-radius: 0 0 16px 16px;">
+    <div class="section-title">
+      <span class="section-num" style="background:var(--jeju-green);">✓</span>
+      자기 평가 체크리스트
+    </div>
+    <p style="font-size:12.5px; color:var(--jeju-stone); margin-bottom:14px;">활동을 마친 후 해당하는 항목에 체크하세요.</p>
+    <div class="checklist" id="checklist">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"><div class="check-box"></div>
+        나의 역할에 맞는 주장을 분명히 펼쳤다.
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"><div class="check-box"></div>
+        주장에 구체적인 근거 자료를 활용했다.
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"><div class="check-box"></div>
+        상대방 의견을 끝까지 경청했다.
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"><div class="check-box"></div>
+        상대방 주장의 타당성을 논리적으로 검토했다.
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"><div class="check-box"></div>
+        다양한 가치와 관점을 열린 마음으로 받아들였다.
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox"><div class="check-box"></div>
+        토의 후 내 의견이 더 풍부해졌다.
+      </div>
+    </div>
+
+    <div style="margin-top: 20px; padding: 14px 18px; background: var(--jeju-light); border-radius: 10px; border: 1px solid var(--border);">
+      <label class="field-label" style="margin-bottom:8px;">오늘 토의에서 느낀 점 · 배운 점</label>
+      <textarea rows="3" placeholder="오늘 활동을 통해 새롭게 알게 된 것, 더 생각해보고 싶은 것을 자유롭게 적어보세요."></textarea>
+    </div>
+
+    <div style="margin-top: 16px; text-align:center; font-size:11.5px; color:var(--jeju-stone); padding-top:16px; border-top: 1px solid var(--border);">
+      중학교 사회 · 지리 | 제주도 지역 변화 토의 학습지 | 9사(지리)10-03
+    </div>
+  </div>
+
+</div><!-- /worksheet -->
+
+<script>
+  // 역할 선택
+  function selectRole(card) {
+    document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+  }
+
+  // 체크리스트 토글
+  function toggleCheck(item) {
+    item.classList.toggle('checked');
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    const box = item.querySelector('.check-box');
+    box.textContent = cb.checked ? '✓' : '';
+  }
+
+  // 근거 자료 추가
+  let sourceCount = 3;
+  function addSource() {
+    const nums = ['③','④','⑤','⑥','⑦','⑧'];
+    const idx = sourceCount - 3;
+    if (idx >= nums.length) return;
+    const num = nums[idx];
+    sourceCount++;
+
+    const box = document.createElement('div');
+    box.className = 'source-box';
+    box.innerHTML = `
+      <div class="field-label">근거 자료 ${num}</div>
+      <div class="source-row">
+        <div>
+          <label class="field-label" style="font-size:11px;">자료 유형</label>
+          <select class="source-type-select">
+            <option>뉴스/기사</option><option>통계/보고서</option>
+            <option>교과서/도서</option><option>영상/다큐</option>
+            <option>직접 조사</option><option>기타</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" style="font-size:11px;">출처 (제목, 기관명, 발행연도)</label>
+          <input type="text" class="text-input" placeholder="출처를 입력하세요" style="padding: 9px 12px; font-size:13px;">
+        </div>
+      </div>
+      <label class="field-label" style="font-size:11px;">핵심 내용 요약</label>
+      <textarea rows="3" placeholder="이 자료의 어떤 내용이 나의 주장을 뒷받침하는지 요약하세요."></textarea>
+    `;
+    document.getElementById('sourceContainer').appendChild(box);
+  }
+
+  // 이미지 저장
+  async function saveImage() {
+    const id = document.getElementById('studentId').value.trim() || '학번';
+    const name = document.getElementById('studentName').value.trim() || '이름';
+    const filename = `제주도지역변화토의_${id}_${name}.png`;
+
+    const saveBar = document.getElementById('saveBar');
+    saveBar.style.display = 'none';
+
+    try {
+      const canvas = await html2canvas(document.getElementById('worksheet'), {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#e8e0d4',
+        scrollY: -window.scrollY,
+        windowHeight: document.getElementById('worksheet').scrollHeight + 160,
+      });
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch(e) {
+      alert('저장 중 오류가 발생했습니다. 다시 시도해주세요.');
+      console.error(e);
+    } finally {
+      saveBar.style.display = 'flex';
+    }
+  }
+</script>
+</body>
+</html>
